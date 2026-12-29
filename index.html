@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KORVEX-9</title>
+<meta name="description" content="A third-person arena shooter for Windows. Pick an operator, pick an arena and fight for the last light. Free download.">
+<link rel="canonical" href="https://korvex9.github.io/">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#0b0615">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KORVEX-9"><meta property="og:title" content="KORVEX-9"><meta property="og:description" content="A third-person arena shooter for Windows. Pick an operator, pick an arena and fight for the last light. Free download.">
+<meta property="og:url" content="https://korvex9.github.io/"><meta property="og:image" content="https://korvex9.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<style>
+@font-face{font-family:Tomorrow;font-weight:800;font-display:swap;src:url(fonts/Tomorrow-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:Tomorrow;font-weight:700;font-display:swap;src:url(fonts/Tomorrow-Bold.woff2) format("woff2")}
+@font-face{font-family:"Exo 2";font-weight:400;font-display:swap;src:url(fonts/Exo2-W400.woff2) format("woff2")}
+@font-face{font-family:"Exo 2";font-weight:600;font-display:swap;src:url(fonts/Exo2-W600.woff2) format("woff2")}
+/* the game's own look: night violet, magenta, cyan, leaning shapes. One palette for both themes. */
+:root{color-scheme:dark;--bg:#0b0615;--deep:#130a24;--panel:#1c1036;--line:#3a2860;--ink:#f4effc;--dim:#b9aed0;--pink:#ff2f8b;--cyan:#25e3ea;--lean:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Exo 2",Segoe UI,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}a{color:var(--cyan)}p{margin:0;max-width:62ch}
+h1,h2,h3{font-family:Tomorrow,"Exo 2",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-transform:uppercase}
+h2{font-size:clamp(32px,5vw,52px);text-shadow:-2px 0 #25e3ea99,2px 0 #ff2f8b99}h3{font-size:22px}
+.band{padding:clamp(52px,6.5vw,92px) max(5vw,18px)}.in{max-width:1240px;margin:auto}.lead{color:var(--dim);margin-top:14px;font-size:18px}
+button,.btn{font:700 17px/1 Tomorrow,"Exo 2",sans-serif;color:var(--ink);background:var(--panel);border:0;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 24px;clip-path:var(--lean)}
+.btn.go{background:var(--pink);color:#17020c}.btn.go:hover{background:#ff5ba4}.btn.alt{background:var(--cyan);color:#021a1c}.btn.alt:hover{background:#73f1f5}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}button:focus-visible,.btn:focus-visible{clip-path:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:#0b0615f2;border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:22px;padding:10px max(16px,calc((100vw - 1240px)/2))}
+.mark{font:800 24px/1 Tomorrow,Impact,sans-serif;color:var(--ink);text-decoration:none;text-shadow:-1.5px 0 var(--cyan),1.5px 0 var(--pink)}
+nav{display:flex;gap:20px;margin-inline:auto}nav a{color:var(--dim);text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{color:var(--ink)}
+.lang{display:flex;gap:2px}.lang button{padding:0 14px;background:none;color:var(--dim);clip-path:none}.lang button[aria-pressed=true]{color:var(--cyan)}
+header .btn{padding:0 20px}
+@media(max-width:940px){nav{position:absolute;top:100%;left:0;right:0;margin:0;gap:0;background:#0b0615f2;border-bottom:1px solid var(--line);overflow-x:auto;padding:0 8px}nav a{flex:none;padding:10px;font-size:16px}header .in{justify-content:space-between}html{scroll-padding-top:122px}}
+@media(max-width:480px){header .in{gap:8px}header .btn{padding:0 16px;font-size:15px}.lang button{padding:0 8px}.mark{font-size:20px}}
+</style>
+<header><div class="in">
+  <a class="mark" href="#top">KORVEX-9</a>
+  <nav aria-label="Sections"><a href="#operators" data-t="nOps">Operators</a><a href="#arenas" data-t="nAr">Arenas</a><a href="#modes" data-t="nMo">Modes</a><a href="#weapons" data-t="nWe">Weapons</a><a href="#outfits" data-t="nOu">Outfits</a></nav>
+  <div class="lang"><button id="en" aria-pressed="true">EN</button><button id="lt" aria-pressed="false">LT</button></div>
+  <a class="btn go" href="#get" data-t="dl">Download</a>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(92svh,900px);display:grid;align-items:end;overflow:hidden;background:#07040e}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0615 2%,#0b061599 38%,#0b061500 70%)}
+.hero .in{position:relative;z-index:1;width:100%;padding:130px max(5vw,18px) 44px;max-width:calc(1240px + 10vw)}
+h1{font-size:clamp(58px,15vw,190px);line-height:.9;letter-spacing:-.01em;text-shadow:-.028em 0 var(--cyan),.028em 0 var(--pink)}
+.hero .say{font:700 clamp(20px,3vw,32px)/1.2 Tomorrow,sans-serif;margin:18px 0 10px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.acts .btn{min-height:60px;font-size:20px;padding:0 34px}.acts small{font:600 15px/1 "Exo 2",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--pink);color:#17020c}
+.nums div{padding:18px 8px;text-align:center;border-left:2px solid #0b0615}.nums div:first-child{border:0}.nums b{display:block;font:800 clamp(30px,5vw,56px)/1 Tomorrow,sans-serif}.nums span{font-weight:600;font-size:clamp(13px,1.6vw,17px)}
+</style>
+<main id="top">
+<section class="hero">
+  <video id="loop" src="video/loop.mp4" poster="img/poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="in">
+    <h1>KORVEX-9</h1>
+    <p class="say" data-t="say">Nine cores kept the dark away. One remains.</p>
+    <p data-t="what">A third-person arena shooter for Windows. Pick an operator, pick an arena and fight for the last light with friends or against bots. A free KORVEX-9 account keeps your progress and your friends.</p>
+    <div class="acts"><a class="btn go" href="#get"><span data-t="dlg">Download the game</span></a><a class="btn alt" href="#film" id="tofilm" data-t="watch">Watch the film</a></div>
+  </div>
+</section>
+<div class="nums"><div><b>17</b><span data-t="nOps">Operators</span></div><div><b>7</b><span data-t="nAr">Arenas</span></div><div><b>8</b><span data-t="nMo">Modes</span></div><div><b>24</b><span data-t="nWe">Weapons</span></div><div><b>28</b><span data-t="nOu">Outfits</span></div></div>
+
+<style>
+#film{background:#000}#film .in{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+#film video{width:100%;aspect-ratio:1280/534;background:#000}@media(max-width:860px){#film .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="film"><div class="in">
+  <video id="movie" src="video/film.mp4" poster="img/film.jpg" controls playsinline preload="none"></video>
+  <div><h2 data-t="fH">Take the last light</h2><p class="lead" data-t="fP">Nine domes stood on the Moon, and each one kept a core burning. Eight have gone dark. Everyone who still can hold a rifle is on the way to the ninth.</p></div>
+</div></section>
+
+<style>
+#operators{background:radial-gradient(60% 70% at 26% 42%,#54103f 0,#2a0c31 45%,#0b0615 100%);overflow:clip}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,4vw,60px);margin-top:26px;position:relative;align-items:end}
+.stage .who{position:relative;height:clamp(440px,64vw,720px);width:100%}.stage .who img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.ghost{position:absolute;left:-2vw;top:32%;font:800 clamp(70px,13vw,180px)/1 Tomorrow,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px #25e3ea4d;white-space:nowrap;pointer-events:none}
+.info{align-self:center;position:relative}.role{color:var(--cyan);font:700 19px/1.2 Tomorrow,sans-serif}.info h3{font-size:clamp(34px,5vw,60px);margin:8px 0 14px;text-shadow:-2px 0 var(--cyan),2px 0 var(--pink)}
+.info p{font-size:19px}.wear{color:var(--dim);margin-top:10px;font-size:16px!important}.step{display:flex;gap:8px;margin-top:22px}.step button{width:64px;font-size:22px;padding:0}
+.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px;margin-top:26px}
+.rail button{padding:0;aspect-ratio:3/4;background:#ffffff10;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);overflow:hidden}.rail button:hover{background:#ffffff26}.rail button[aria-pressed=true]{background:var(--pink)}
+.rail img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.stage .who{height:500px}.ghost{top:120px}.rail{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}.rail button{flex:0 0 66px;scroll-snap-align:start}}
+</style>
+<section class="band" id="operators"><div class="in">
+  <h2 data-t="nOps">Operators</h2><p class="lead" data-t="oP">Seventeen fighters, one way of moving: they run, climb, vault and roll out of a long fall. In this version all of them are unlocked.</p>
+  <div class="stage"><div class="ghost" id="ghost" aria-hidden="true"></div>
+    <div class="who"><img id="opimg" alt=""></div>
+    <div class="info"><div aria-live="polite"><div class="role" id="oprole"></div><h3 id="opname"></h3><p id="opdesc"></p><p class="wear" id="opwear"></p></div>
+      <div class="step"><button id="opprev" aria-label="Previous operator">◀</button><button id="opnext" aria-label="Next operator">▶</button></div>
+      <div class="rail" id="oprail"></div></div>
+  </div>
+</div></section>
+
+<style>
+#arenas{background:var(--deep)}.maps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(28px,3vw,44px) 20px;margin-top:34px}
+.map{grid-column:span 3}.map:first-child{grid-column:span 6}.map:nth-child(n+4):nth-child(-n+5){grid-column:span 3}
+.pics{position:relative}.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000}.strip::-webkit-scrollbar{display:none}.strip img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:center}
+.map:first-child .strip img{aspect-ratio:21/9}.pics .step{position:absolute;right:12px;bottom:12px;margin:0}.pics .step button{width:52px;background:#0b0615d9}.pics .step button:hover{background:var(--pink)}
+.map h3{font-size:clamp(24px,3vw,34px);margin:16px 0 6px}.map p{color:var(--dim)}
+@media(max-width:760px){.map,.map:first-child{grid-column:1/-1!important}.map:first-child .strip img{aspect-ratio:16/9}}
+</style>
+<section class="band" id="arenas"><div class="in">
+  <h2 data-t="nAr">Arenas</h2><p class="lead" data-t="aP">Every picture here is taken in the game. Portals on the walls take you across the bigger arenas in a second.</p>
+  <div class="maps" id="maps"></div>
+</div></section>
+
+<style>
+#modes{background:var(--cyan);color:#021a1c}#modes h2{text-shadow:none}#modes .lead{color:#043236}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 28px;margin-top:36px}.rules b{display:block;white-space:nowrap;font:800 clamp(25px,2.35vw,33px)/1 Tomorrow,sans-serif;border-bottom:4px solid #021a1c;padding-bottom:10px;margin-bottom:12px}.rules p{margin-top:6px}
+@media(max-width:960px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.rules{grid-template-columns:minmax(0,1fr);gap:26px}}
+</style>
+<section class="band" id="modes"><div class="in">
+  <h2 data-t="nMo">Modes</h2><p class="lead" data-t="mP">Eight sets of rules, each of them on every arena. Invite friends into your room or press QUICK MATCH: others have a minute to join, then bots take the free places. Talk by text or voice.</p>
+  <div class="rules" id="rules"></div>
+</div></section>
+
+<style>
+#play .in{display:grid;gap:30px}#play figure{margin:0}.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:stretch}.two img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}.facts h3{margin-bottom:6px;color:var(--cyan)}.facts p{color:var(--dim)}
+.keys{display:flex;flex-wrap:wrap;gap:12px 26px;padding:0;margin:4px 0 0;list-style:none}.keys li{display:flex;align-items:center;gap:10px}kbd{font:700 15px/1 Tomorrow,sans-serif;background:var(--ink);color:#0b0615;padding:9px 11px;border-radius:4px;white-space:nowrap}
+@media(max-width:860px){.two,.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="play"><div class="in">
+  <div><h2 data-t="pH">In the fight</h2></div>
+  <div class="two"><img src="img/ui/fight-1.webp" alt="Kael in the Dragon Tide coat looks over the Cargo Arena in a King of the Hill match" loading="lazy"><img src="img/ui/fight-2.webp" alt="Crimson Wraith with a sword on his back at the gate of Bladefall" loading="lazy"></div>
+  <div class="facts" id="facts"></div>
+  <div><h3 data-t="kH">Controls</h3><ul class="keys" id="keys"></ul></div>
+</div></section>
+
+<style>
+#weapons{background:var(--deep)}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}.tabs button[aria-pressed=true]{background:var(--pink);color:#17020c}
+.guns{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}.gun{background:var(--panel);padding:18px 18px 20px;display:flex;flex-direction:column}
+.gun img{width:100%;height:130px;object-fit:contain;background:radial-gradient(closest-side,#5a3a8f,#1c1036)}.gun h3{margin-top:14px}.gun .role{font-size:16px}.gun p{color:var(--dim);font-size:16px;margin:8px 0 14px;flex:1}
+.st{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3.9em;gap:4px 10px;align-items:center;font-size:15px}.st i{height:6px;background:#ffffff1f;display:block}.st i::before{content:"";display:block;height:100%;width:var(--w);background:var(--cyan)}.st b{text-align:right;font:700 15px/1.4 Tomorrow,sans-serif}
+@media(max-width:640px){.guns{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--pink) transparent}.gun{flex:0 0 82%;scroll-snap-align:start}}
+</style>
+<section class="band" id="weapons"><div class="in">
+  <h2 data-t="nWe">Weapons</h2><p class="lead" data-t="wP">Three slots, one of them for a pistol. Every weapon has its own sound, numbers and feel, and pistols never run out of spare ammo.</p>
+  <div class="tabs" id="tabs"></div><div class="guns" id="guns" tabindex="0"></div>
+</div></section>
+
+<style>
+#outfits{background:linear-gradient(#2a0c31,#54103f)}.top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.fits{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:14px;scrollbar-color:var(--pink) transparent}
+.fit{flex:0 0 clamp(190px,22vw,250px);scroll-snap-align:start;background:#0b061580;padding:14px 16px 18px}.fit img{height:clamp(330px,38vw,440px);margin:auto;object-fit:contain}.fit h3{font-size:20px;margin-top:10px}.fit p{color:var(--dim);font-size:16px;line-height:1.4;margin-top:4px}
+</style>
+<section class="band" id="outfits"><div class="in">
+  <div class="top"><div><h2 data-t="nOu">Outfits</h2><p class="lead" data-t="uP">Coats that swing, straps that dangle, swords on the belt. You buy them in the lobby with the credits you earn in matches.</p></div><div class="step"><button id="fprev" aria-label="Back">◀</button><button id="fnext" aria-label="Forward">▶</button></div></div>
+  <div class="fits" id="fits" tabindex="0"></div>
+</div></section>
+
+<style>
+#season .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:center}#season img{width:100%}.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px;margin-top:26px}.quick b{display:block;font:800 40px/1 Tomorrow,sans-serif;color:var(--pink)}
+@media(max-width:860px){#season .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="season"><div class="in">
+  <div><h2 data-t="sH">Season 01: Ninth Blade</h2><p class="lead" data-t="sP">Play any mode and the battle pass moves. A new operation opens every week, with its own rules and a title for finishing it.</p>
+    <div class="quick"><div><b>50</b><span data-t="s1">battle pass tiers</span></div><div><b>3</b><span data-t="s2">daily challenges</span></div><div><b>5</b><span data-t="s3">weekly challenges</span></div><div><b>4</b><span data-t="s4">monthly challenges</span></div></div></div>
+  <img src="img/ui/lobby.webp" alt="The lobby of KORVEX-9 with the chosen operator" loading="lazy">
+</div></section>
+
+<style>
+#get{background:var(--pink);color:#17020c}#get h2{text-shadow:none}#get .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+#dl{min-height:84px;font-size:clamp(20px,2.6vw,28px);padding:0 38px;background:#17020c;color:var(--ink);margin:26px 0 12px}#dl:hover{background:#3a0820}#dl.off{background:#17020c;color:#ffc4de;cursor:default}
+#get dd a{color:inherit}#get ol{margin:26px 0 0;padding-left:1.4em;display:grid;gap:12px}#get ol::marker,#get li::marker{font-weight:700}
+dl{margin:0;display:grid;align-content:start}dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:13px 0;border-top:2px solid #17020c}dl div:last-child{border-bottom:2px solid #17020c}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
+#copy{background:#17020c;margin-top:10px;font-size:15px;padding:0 20px}#note{font-weight:600;min-height:1.6em}
+@media(max-width:860px){#get .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+footer{padding:40px max(5vw,18px) 60px;color:var(--dim);font-size:15px}footer .in{display:grid;gap:14px}footer p{max-width:90ch}
+</style>
+<section class="band" id="get"><div class="in">
+  <div><h2 data-t="gH">Download the game</h2>
+    <a class="btn" id="dl" href="#get"></a><p id="note" aria-live="polite"></p>
+    <ol id="steps"></ol></div>
+  <dl id="spec"></dl>
+</div></section>
+</main>
+<footer><div class="in"><a class="mark" href="#top">KORVEX-9</a>
+  <p data-t="f1">KORVEX-9 is made with Unreal Engine and builds on Epic's Lyra sample game. Unreal is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere.</p></div></footer>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
